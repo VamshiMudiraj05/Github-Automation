@@ -137,8 +137,10 @@ Repository Context:
 Instructions:
 1. Write real, high-quality, fully functioning code that completely implements the deliverables.
 2. Include comprehensive automated pytest unit tests for every new or updated module.
-3. Do NOT output placeholders, 'TODO', or ellipsis (...).
-4. Return a JSON object with this exact structure:
+3. Use ONLY Python standard library modules (e.g., statistics, math, collections, datetime, json, re) or packages already installed in the environment. Do NOT import uninstalled third-party packages (such as pandas, numpy, scipy, scikit-learn) and do NOT rely on adding new packages to requirements.txt, because dependencies are not re-installed mid-run.
+4. Ensure all test imports match the exact deliverable file paths (e.g., for `src/engine/foo.py`, import `from src.engine.foo import ...`).
+5. Do NOT output placeholders, 'TODO', or ellipsis (...).
+6. Return a JSON object with this exact structure:
 {{
   "files": [
     {{
@@ -166,6 +168,9 @@ Instructions:
         prompt = f"""
 Quality checks or tests failed during Day {task.day_number} implementation.
 
+Target Deliverables: {', '.join(task.deliverables)}
+Modified Files: {', '.join(files)}
+
 Error Output:
 {report.test_output}
 {report.lint_output}
@@ -175,6 +180,9 @@ Diff / Secret Issues:
 {', '.join(report.diff_issues)}
 
 Please analyze the failure, fix the bugs in the code or tests, and provide the corrected files.
+Important:
+- If a ModuleNotFoundError occurred for a third-party package (e.g., pandas, numpy), remove that dependency and rewrite using Python's standard library (e.g., statistics, math, collections).
+- If a ModuleNotFoundError occurred for a project module, verify the import path matches the exact file path in Target Deliverables (e.g., `from src.engine.result_summarizer import ...`).
 Return ONLY valid JSON matching:
 {{
   "files": [
